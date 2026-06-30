@@ -15,6 +15,12 @@ products = [
 
 @app.post("/product", status_code=201)
 def create_product(new_product: CreateProduct):
+    if new_product.name.strip() == "":
+        raise HTTPException(
+            status_code=400,
+            detail="Tên sản phẩm không được để trống"
+        )
+    
     products.append({
         "id": new_product.id,
         "name": new_product.name,
